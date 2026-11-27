@@ -251,6 +251,27 @@ code { font-size: 0.9em; background: var(--surface-2); padding: 0 4px; border-ra
   color: var(--ink-2);
 }
 .filters-toggle { display: none; white-space: nowrap; flex: none; }
+.btn-ghost:disabled, .btn-text:disabled { opacity: 0.55; cursor: default; }
+
+.sync .hint a { color: var(--violet); }
+.btn-text {
+  border: 0;
+  border-radius: 10px;
+  padding: 0 14px;
+  background: linear-gradient(135deg, var(--indigo), var(--violet));
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-row { display: flex; gap: 8px; margin-top: 10px; }
+.sync-msg { margin: 8px 0 0; font-size: 13px; color: var(--ink-2); display: flex; align-items: flex-start; gap: 8px; }
+.sync-msg.error { color: var(--rose); }
+.dot { flex: none; width: 8px; height: 8px; margin-top: 6px; border-radius: 50%; background: var(--muted); }
+.dot.ok { background: var(--teal); }
+.dot.err { background: var(--rose); }
+.dot.busy { background: var(--amber); animation: pulse 1s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: 0.3; } }
 .badge.subjhit { --c: var(--teal); border: 1px dashed color-mix(in srgb, var(--teal) 45%, transparent); }
 
 .list { display: grid; gap: 14px; }

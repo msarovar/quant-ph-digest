@@ -10,7 +10,21 @@ arXiv's API doesn't send CORS headers, so a browser page can't fetch it directly
 2. `scripts/update_arxiv.py` (standard-library Python) reads `arxiv.org/list/quant-ph/new` — exactly the content of the daily digest: new submissions, cross-lists and replacements — and writes `data/YYYY-MM-DD.json` plus `data/index.json`. On first run it also backfills the previous ~4 announcement days from `/recent` (abstracts via the arXiv API).
 3. The workflow commits the data and deploys the site to GitHub Pages. Only days with an actual announcement get a file, so the date dropdown lists only valid dates. The last 90 announcement days are kept.
 
-Your keywords, subject areas, options and saved papers live in the browser's `localStorage` (per device; the home-screen app on iOS has its own storage separate from Safari).
+Your keywords, subject areas, options and saved papers live in the browser's `localStorage` (per device; the home-screen app on iOS has its own storage separate from Safari). Optional sync keeps them in step across devices — see below.
+
+## Sync across devices (optional)
+
+The app can sync keywords, subject areas, the Include toggles and saved papers through a **secret GitHub Gist** in your account (file `quant-ph-digest.json`).
+
+1. Create a token: [github.com/settings/tokens/new?scopes=gist](https://github.com/settings/tokens/new?scopes=gist&description=quant-ph%20digest%20sync) — a classic token with **only** the `gist` scope. Pick an expiration you're comfortable with. (A fine-grained token with account permission *Gists: Read and write* also works.)
+2. On each device, open the Filters panel → **Sync across devices**, paste the token, tap **Connect**. The first device creates the gist; later devices find it and merge.
+
+Syncing happens automatically shortly after each change, when the app is reopened, and when you come back online. Changes from different devices merge per item (newest wins), and removals carry over rather than reappearing.
+
+Notes:
+- The token is kept in that device's `localStorage` only; it is never written to the gist. With only the `gist` scope it can't touch your repositories.
+- A secret gist is unlisted, not encrypted: anyone with its exact URL can read it.
+- **Disconnect** removes the token from the device and leaves your data in place. To revoke access everywhere, delete the token on GitHub.
 
 ## Deploy to GitHub Pages
 
