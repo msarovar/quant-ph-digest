@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>quant-ph digest</title>
+  <meta name="description" content="Filter the daily arXiv quant-ph listing by your keywords and subject areas.">
+  <meta name="theme-color" content="#2f2a7a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="quant-ph">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/favicon-64.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="icons/icon-192.png" alt="" class="brand-mark">
+        <div>
+          <h1>quant-ph <span>digest</span></h1>
+          <p class="brand-sub" id="updated"></p>
+        </div>
+      </div>
+      <label class="date-picker">
+        <span class="sr-only">Announcement date</span>
+        <select id="dateSelect" aria-label="Announcement date"></select>
+      </label>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-view="matches" role="tab">Matches <span class="count" id="countMatches">0</span></button>
+      <button class="tab" data-view="all" role="tab">All <span class="count" id="countAll">0</span></button>
+      <button class="tab" data-view="saved" role="tab">Saved <span class="count" id="countSaved">0</span></button>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <aside class="filters" id="filters">
+      <section class="panel">
+        <h2>Keywords</h2>
+        <p class="hint">Matched against titles, abstracts and authors. Phrases are fine, and <code>*</code> works as a wildcard.</p>
+        <form id="kwForm" class="add-row" autocomplete="off">
+          <input id="kwInput" type="text" placeholder="e.g. error correction" enterkeyhint="done">
+          <button type="submit" class="btn-add" aria-label="Add keyword">+</button>
+        </form>
+        <div class="chips" id="kwChips"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Subject areas</h2>
+        <p class="hint">Papers listed under any of these arXiv categories.</p>
+        <form id="subjForm" class="add-row" autocomplete="off">
+          <input id="subjInput" type="text" list="subjList" placeholder="e.g. cs.IT or Optics" enterkeyhint="done">
+          <datalist id="subjList"></datalist>
+          <button type="submit" class="btn-add" aria-label="Add subject">+</button>
+        </form>
+        <div class="chips" id="subjChips"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Include</h2>
+        <label class="toggle"><input type="checkbox" id="optCross"><span>Cross-lists</span></label>
+        <label class="toggle"><input type="checkbox" id="optReplace"><span>Replacements</span></label>
+        <label class="toggle"><input type="checkbox" id="optAuthors"><span>Match author names</span></label>
+      </section>
+    </aside>
+
+    <section class="results">
+      <div class="results-head">
+        <p id="summary" class="summary"></p>
+        <button id="filtersToggle" class="btn-ghost filters-toggle" aria-controls="filters" aria-expanded="false">Filters</button>
+      </div>
+      <div id="list" class="list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <template id="paperTpl">
+    <article class="paper">
+      <div class="paper-top">
+        <div class="badges"></div>
+        <button class="save" aria-pressed="false" title="Save paper">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.5L5 21V4.5a1 1 0 0 1 1-1z"/></svg>
+          <span class="save-label">Save</span>
+        </button>
+      </div>
+      <h3 class="title"><a target="_blank" rel="noopener"></a></h3>
+      <p class="authors"></p>
+      <p class="abstract"></p>
+      <div class="paper-foot">
+        <div class="subjects"></div>
+        <div class="links"></div>
+      </div>
+    </article>
+  </template>
+
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
