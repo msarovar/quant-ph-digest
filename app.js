@@ -379,7 +379,9 @@
     try {
       index = await getJSON("data/index.json");
     } catch (e) {
-      els.list.innerHTML = emptyState("Couldn't load the listing", "The data index is unavailable. If you're offline, reconnect and reload.");
+      els.list.innerHTML = location.protocol === "file:"
+        ? emptyState("Open this through a local server", "Browsers block pages opened as files from reading the <code>data/</code> folder. In this folder run <code>python3 -m http.server 8765</code>, then visit <code>http://localhost:8765</code>.")
+        : emptyState("Couldn't load the listing", "The data index is unavailable. If you're offline, reconnect and reload.");
       return;
     }
     categories = index.categories || {};
