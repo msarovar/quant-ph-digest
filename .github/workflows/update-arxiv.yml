@@ -53,7 +53,7 @@ jobs:
       - name: Assemble site
         run: |
           mkdir _site
-          cp -r index.html app.js styles.css sw.js manifest.webmanifest .nojekyll icons data _site/
+          cp -r index.html app.js sync.js styles.css sw.js manifest.webmanifest .nojekyll icons data _site/
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
